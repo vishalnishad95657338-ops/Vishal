@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northline Digital — Websites, SEO, Google Ads &amp; Meta Ads</title>
+<meta name="description" content="Northline Digital builds websites and runs SEO, Google Ads and Meta Ads campaigns that turn clicks into customers.">
+
+<style>
+  /* ---------- TOKENS ---------- */
+  :root{
+    --bg: #0A0E1A;
+    --surface: #10162A;
+    --surface-2: #161D35;
+    --line: #232B47;
+    --text: #F1F4F9;
+    --text-muted: #8892A6;
+    --blue: #4F7CFF;
+    --blue-soft: rgba(79,124,255,0.14);
+    --amber: #FFB238;
+    --green: #34D399;
+    --font-display: 'Space Grotesk', 'Archivo', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --radius: 14px;
+    --container: 1160px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ margin:0; padding:0; list-style:none; }
+  button{ font-family:inherit; cursor:pointer; }
+
+  .wrap{
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* background dotted grid */
+  .grid-bg{
+    position:absolute;
+    inset:0;
+    background-image: radial-gradient(circle, rgba(79,124,255,0.16) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: radial-gradient(ellipse 70% 60% at 60% 0%, #000 40%, transparent 90%);
+    pointer-events:none;
+  }
+
+  h1,h2,h3,h4{
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.12;
+    margin:0;
+    letter-spacing: -0.01em;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--blue);
+    background: var(--blue-soft);
+    border: 1px solid rgba(79,124,255,0.35);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  .eyebrow .dot{
+    width:6px; height:6px; border-radius:50%;
+    background: var(--green);
+    box-shadow: 0 0 0 0 rgba(52,211,153,0.6);
+    animation: pulse-dot 1.8s infinite;
+  }
+  @keyframes pulse-dot{
+    0%{ box-shadow: 0 0 0 0 rgba(52,211,153,0.55); }
+    70%{ box-shadow: 0 0 0 7px rgba(52,211,153,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(52,211,153,0); }
+  }
+
+  .muted{ color: var(--text-muted); }
+  .mono{ font-family: var(--font-mono); }
+
+  /* corner-bracket / reticle motif used on cards */
+  .bracket{ position:relative; }
+  .bracket::before, .bracket::after{
+    content:"";
+    position:absolute;
+    width:14px; height:14px;
+    border: 1.5px solid rgba(79,124,255,0.55);
+    opacity:0;
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  .bracket::before{ top:-1px; left:-1px; border-right:none; border-bottom:none; }
+  .bracket::after{ bottom:-1px; right:-1px; border-left:none; border-top:none; }
+  .bracket:hover::before, .bracket:hover::after{ opacity:1; }
+  .bracket:hover::before{ transform: translate(-3px,-3px); }
+  .bracket:hover::after{ transform: translate(3px,3px); }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    border: 1px solid transparent;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+    white-space: nowrap;
+  }
+  .btn:active{ transform: translateY(1px); }
+  .btn-primary{
+    background: linear-gradient(135deg, var(--amber), #ff9d1f);
+    color: #14100a;
+    box-shadow: 0 8px 22px -8px rgba(255,178,56,0.55);
+  }
+  .btn-primary:hover{ box-shadow: 0 10px 26px -6px rgba(255,178,56,0.7); transform: translateY(-1px); }
+  .btn-ghost{
+    background: transparent;
+    border-color: var(--line);
+    color: var(--text);
+  }
+  .btn-ghost:hover{ border-color: var(--blue); background: var(--blue-soft); }
+  .btn-block{ width:100%; }
+  .btn svg{ width:17px; height:17px; flex-shrink:0; }
+
+  section{ position:relative; padding: 96px 0; }
+  .section-head{ max-width: 620px; margin-bottom: 52px; }
+  .section-head h2{ font-size: clamp(28px,4vw,38px); margin-top:14px; }
+  .section-head p{ margin-top:14px; font-size:16px; }
+
+  /* ---------- NAV ---------- */
+  header{
+    position: sticky; top:0; z-index: 100;
+    background: rgba(10,14,26,0.78);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    height: 76px;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family: var(--font-display);
+    font-weight:700; font-size:19px;
+    letter-spacing: -0.01em;
+  }
+  .logo-mark{
+    width:34px; height:34px; border-radius:9px;
+    background: linear-gradient(135deg, var(--blue), #1c3fc9);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .logo-mark svg{ width:19px; height:19px; }
+  .nav-links{ display:flex; align-items:center; gap:34px; }
+  .nav-links a{
+    font-size:14.5px; color: var(--text-muted); font-weight:500;
+    transition: color .15s ease;
+  }
+  .nav-links a:hover{ color: var(--text); }
+  .nav-cta{ display:flex; align-items:center; gap:14px; }
+  .nav-toggle{
+    display:none;
+    width:40px; height:40px; border-radius:8px;
+    border:1px solid var(--line); background:transparent;
+    align-items:center; justify-content:center;
+  }
+  .nav-toggle svg{ width:20px; height:20px; color: var(--text); }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding: 76px 0 40px; overflow:hidden; }
+  .hero-inner{
+    display:grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 48px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size: clamp(34px, 5.4vw, 58px);
+    margin-top:18px;
+  }
+  .hero h1 .accent{ color: var(--blue); }
+  .hero p.lead{
+    margin-top:20px; font-size:17.5px; max-width:480px; color: var(--text-muted);
+  }
+  .hero-cta{ display:flex; gap:14px; margin-top:32px; flex-wrap:wrap; }
+  .hero-note{ margin-top:18px; font-size:13px; color: var(--text-muted); display:flex; align-items:center; gap:8px; }
+  .hero-note svg{ width:15px; height:15px; color: var(--green); }
+
+  .chart-card{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px 22px 14px;
+    position:relative;
+  }
+  .chart-card-head{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    margin-bottom: 6px;
+  }
+  .chart-card-head .label{ font-family: var(--font-mono); font-size:12px; color: var(--text-muted); letter-spacing:.08em; text-transform:uppercase; }
+  .chart-card-head .value{ font-family: var(--font-display); font-size:30px; font-weight:700; margin-top:6px; }
+  .chart-card-head .value .up{ color: var(--green); font-family: var(--font-mono); font-size:14px; font-weight:600; margin-left:8px; }
+  .chart-svg{ width:100%; height:150px; display:block; }
+  .chart-path{
+    fill:none; stroke: var(--blue); stroke-width:2.5; stroke-linecap:round;
+    stroke-dasharray: 620; stroke-dashoffset:620;
+    animation: draw 2.2s ease forwards .3s;
+  }
+  .chart-fill{ opacity:0; animation: fadein 1.5s ease forwards 1.6s; }
+  .chart-dot{
+    animation: fadein .4s ease forwards 2.3s;
+    opacity:0;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  @keyframes fadein{ to{ opacity:1; } }
+  .chart-foot{
+    display:flex; justify-content:space-between;
+    font-family: var(--font-mono); font-size:11px; color: var(--text-muted);
+    padding-top:8px; border-top:1px dashed var(--line);
+  }
+
+  .hero-stats{
+    display:grid; grid-template-columns: repeat(4,1fr);
+    gap:1px; background: var(--line);
+    border: 1px solid var(--line); border-radius: 16px; overflow:hidden;
+    margin-top: 72px;
+  }
+  .hero-stat{ background: var(--surface); padding: 22px 18px; text-align:center; }
+  .hero-stat .num{
+    font-family: var(--font-mono); font-size: clamp(20px,2.6vw,28px); font-weight:700; color:var(--text);
+  }
+  .hero-stat .cap{ font-size:12.5px; color: var(--text-muted); margin-top:6px; }
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid; grid-template-columns: repeat(2, 1fr); gap:20px;
+  }
+  .service-card{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 30px 28px;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  .service-card:hover{ border-color: rgba(79,124,255,0.5); transform: translateY(-3px); }
+  .service-icon{
+    width:46px; height:46px; border-radius:11px;
+    background: var(--blue-soft); border:1px solid rgba(79,124,255,0.3);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom: 20px;
+  }
+  .service-icon svg{ width:23px; height:23px; color: var(--blue); }
+  .service-card h3{ font-size:19px; }
+  .service-card p{ margin-top:10px; font-size:14.5px; color: var(--text-muted); }
+  .service-tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+  .service-tags span{
+    font-family: var(--font-mono); font-size:11.5px; color: var(--text-muted);
+    border: 1px solid var(--line); padding: 5px 10px; border-radius:999px;
+  }
+
+  /* ---------- PROCESS ---------- */
+  .process-row{
+    display:grid; grid-template-columns: repeat(4,1fr); gap:0;
+    position:relative;
+  }
+  .process-row::before{
+    content:"";
+    position:absolute; top:23px; left:6%; right:6%; height:1px;
+    background: repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 16px);
+  }
+  .process-step{ padding: 0 18px; position:relative; }
+  .process-step .idx{
+    width:46px; height:46px; border-radius:50%;
+    background: var(--surface); border: 1px solid var(--blue);
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--font-mono); color: var(--blue); font-weight:700; font-size:15px;
+    position:relative; z-index:2;
+  }
+  .process-step h4{ margin-top:20px; font-size:16.5px; }
+  .process-step p{ margin-top:8px; font-size:14px; color: var(--text-muted); }
+
+  /* ---------- RESULTS ---------- */
+  .results{
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .results-grid{ display:grid; grid-template-columns: repeat(4,1fr); gap:24px; text-align:center; }
+  .results-grid .num{
+    font-family: var(--font-mono); font-size: clamp(30px,4vw,44px); font-weight:700;
+    background: linear-gradient(135deg, var(--blue), var(--green));
+    -webkit-background-clip: text; background-clip:text; color:transparent;
+  }
+  .results-grid .cap{ margin-top:8px; color: var(--text-muted); font-size:14px; }
+
+  /* ---------- PRICING ---------- */
+  .pricing-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:20px; align-items:stretch; }
+  .price-card{
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 32px 26px;
+    display:flex; flex-direction:column;
+  }
+  .price-card.featured{
+    border-color: var(--amber);
+    background: linear-gradient(180deg, rgba(255,178,56,0.08), var(--surface) 40%);
+    position:relative;
+  }
+  .price-card.featured::after{
+    content:"MOST POPULAR";
+    position:absolute; top:-12px; left:26px;
+    font-family: var(--font-mono); font-size:10.5px; letter-spacing:.08em;
+    background: var(--amber); color:#14100a; padding:4px 10px; border-radius:6px; font-weight:700;
+  }
+  .price-card h3{ font-size:18px; }
+  .price-card .price{ font-family: var(--font-mono); font-size:34px; font-weight:700; margin-top:14px; }
+  .price-card .price span{ font-size:13px; color: var(--text-muted); font-weight:400; }
+  .price-card ul{ margin-top:22px; flex-grow:1; }
+  .price-card li{
+    display:flex; gap:10px; font-size:14px; color: var(--text-muted);
+    padding: 8px 0; border-top: 1px solid var(--line);
+  }
+  .price-card li:first-child{ border-top:none; }
+  .price-card li svg{ width:16px; height:16px; color: var(--green); flex-shrink:0; margin-top:2px; }
+  .price-card .btn{ margin-top:24px; }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testi-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:20px; }
+  .testi-card{
+    background: var(--surface); border:1px solid var(--line); border-radius: var(--radius);
+    padding: 26px; font-size:14.5px;
+  }
+  .testi-card .quote{ color: var(--text); }
+  .testi-card .who{ display:flex; align-items:center; gap:10px; margin-top:20px; }
+  .avatar{
+    width:36px; height:36px; border-radius:50%;
+    background: linear-gradient(135deg, var(--blue), var(--green));
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--font-mono); font-weight:700; font-size:13px; color:#0A0E1A;
+  }
+  .who-name{ font-size:13.5px; font-weight:600; }
+  .who-role{ font-size:12px; color: var(--text-muted); }
+  .stars{ display:flex; gap:2px; margin-bottom:12px; }
+  .stars svg{ width:14px; height:14px; color: var(--amber); }
+
+  /* ---------- CTA BANNER ---------- */
+  .cta-banner{
+    background: linear-gradient(135deg, #101a3d, #0A0E1A 70%);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 56px 44px;
+    display:flex; align-items:center; justify-content:space-between; gap:30px;
+    flex-wrap:wrap;
+  }
+  .cta-banner h2{ font-size: clamp(24px,3.4vw,32px); max-width:480px; }
+  .cta-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ border-top: 1px solid var(--line); padding: 56px 0 30px; }
+  .footer-top{
+    display:grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap:36px;
+    padding-bottom: 40px;
+  }
+  .footer-about p{ margin-top:14px; font-size:14px; color: var(--text-muted); max-width:280px; }
+  .footer-col h4{ font-size:13px; text-transform:uppercase; letter-spacing:.08em; color: var(--text-muted); font-family: var(--font-mono); font-weight:600; }
+  .footer-col ul{ margin-top:16px; display:flex; flex-direction:column; gap:11px; }
+  .footer-col a{ font-size:14px; color: var(--text-muted); }
+  .footer-col a:hover{ color: var(--text); }
+  .footer-bottom{
+    border-top: 1px solid var(--line); padding-top: 24px;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+    font-size:13px; color: var(--text-muted);
+  }
+  .social-row{ display:flex; gap:10px; }
+  .social-row a{
+    width:34px; height:34px; border:1px solid var(--line); border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .social-row a:hover{ border-color: var(--blue); }
+  .social-row svg{ width:16px; height:16px; }
+
+  /* ---------- FLOATING CALL / WHATSAPP TOGGLE ---------- */
+  .contact-widget{
+    position: fixed; right: 22px; bottom: 22px; z-index: 200;
+    display:flex; flex-direction:column; align-items:flex-end; gap:12px;
+  }
+  .cw-panel{
+    background: var(--surface); border:1px solid var(--line);
+    border-radius: 14px; padding: 12px 14px;
+    display:flex; align-items:center; gap:10px;
+    box-shadow: 0 16px 40px -12px rgba(0,0,0,0.6);
+    transform: translateY(8px) scale(.96); opacity:0; pointer-events:none;
+    transition: all .22s ease;
+  }
+  .cw-panel.open{ transform: translateY(0) scale(1); opacity:1; pointer-events:auto; }
+  .cw-label{ font-size:12.5px; font-family: var(--font-mono); color: var(--text-muted); }
+  .cw-switch{
+    width:52px; height:28px; border-radius:999px; background: var(--surface-2);
+    border: 1px solid var(--line); position:relative; flex-shrink:0;
+  }
+  .cw-switch .knob{
+    position:absolute; top:2px; left:2px;
+    width:22px; height:22px; border-radius:50%;
+    background: var(--blue);
+    transition: transform .2s ease, background .2s ease;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .cw-switch .knob svg{ width:12px; height:12px; color:#0A0E1A; }
+  .cw-switch.is-whatsapp .knob{ transform: translateX(24px); background: var(--green); }
+
+  .cw-fab{
+    width:60px; height:60px; border-radius:50%;
+    border:none; display:flex; align-items:center; justify-content:center;
+    background: var(--blue);
+    box-shadow: 0 12px 30px -8px rgba(79,124,255,0.65);
+    position:relative;
+    transition: background .2s ease, box-shadow .2s ease, transform .15s ease;
+  }
+  .cw-fab:active{ transform: scale(.94); }
+  .cw-fab.mode-whatsapp{ background: var(--green); box-shadow: 0 12px 30px -8px rgba(52,211,153,0.65); }
+  .cw-fab svg{ width:26px; height:26px; color:#0A0E1A; }
+  .cw-fab::before{
+    content:""; position:absolute; inset:-6px; border-radius:50%;
+    border: 2px solid var(--blue); opacity:.5;
+    animation: ring 2.2s infinite;
+  }
+  .cw-fab.mode-whatsapp::before{ border-color: var(--green); }
+  @keyframes ring{
+    0%{ transform:scale(1); opacity:.55; }
+    100%{ transform:scale(1.45); opacity:0; }
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 980px){
+    .hero-inner{ grid-template-columns:1fr; }
+    .hero-stats{ grid-template-columns: repeat(2,1fr); margin-top:48px; }
+    .services-grid{ grid-template-columns:1fr; }
+    .process-row{ grid-template-columns: repeat(2,1fr); row-gap:36px; }
+    .process-row::before{ display:none; }
+    .results-grid{ grid-template-columns: repeat(2,1fr); row-gap:28px; }
+    .pricing-grid{ grid-template-columns:1fr; }
+    .testi-grid{ grid-template-columns:1fr; }
+    .footer-top{ grid-template-columns: 1fr 1fr; row-gap:32px; }
+  }
+  @media (max-width: 720px){
+    .nav-links{
+      position:fixed; top:76px; left:0; right:0; bottom:0;
+      background: var(--bg); flex-direction:column; align-items:flex-start;
+      padding: 28px 24px; gap:22px; border-top:1px solid var(--line);
+      transform: translateX(100%); transition: transform .25s ease;
+    }
+    .nav-links.open{ transform: translateX(0); }
+    .nav-links a{ font-size:17px; }
+    .nav-cta .btn-ghost{ display:none; }
+    .nav-toggle{ display:flex; }
+    section{ padding: 64px 0; }
+    .cta-banner{ flex-direction:column; align-items:flex-start; padding: 38px 26px; }
+    .footer-top{ grid-template-columns: 1fr; }
+    .footer-bottom{ flex-direction:column; align-items:flex-start; }
+  }
+  @media (max-width: 480px){
+    .hero-stats{ grid-template-columns: 1fr 1fr; }
+    .contact-widget{ right:14px; bottom:14px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+
+  :focus-visible{ outline: 2px solid var(--blue); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg>
+      </span>
+      Northline Digital
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#results">Results</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      <a href="https://wa.me/919565733806?text=Hi%20Northline%2C%20I%27d%20like%20a%20free%20growth%20audit" class="btn btn-primary" target="_blank" rel="noopener">Free Audit</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg id="navIconOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<main id="top">
+<section class="hero">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Websites · SEO · Google Ads · Meta Ads</span>
+        <h1>We turn <span class="accent">clicks</span> into paying customers.</h1>
+        <p class="lead">Northline Digital builds fast, conversion-ready websites and runs the SEO, Google Ads and Meta Ads campaigns that keep bringing people back to them — for real estate, clinics, D2C brands and local businesses.</p>
+        <div class="hero-cta">
+          <a href="https://wa.me/919565733806?text=Hi%20Northline%2C%20I%27d%20like%20a%20free%20growth%20audit" class="btn btn-primary" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.6-1.4 1.2-2 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5c-.1.2-.3.3-.1.6.2.4.9 1.5 1.9 2.4 1.3 1.1 2.3 1.5 2.7 1.7.3.1.5.1.6-.1l.6-.7c.2-.3.4-.2.7-.1l1.8.9c.2.1.4.2.5.3.1.2.1.9-.1 1.5z"/></svg>
+            Get a Free Growth Audit
+          </a>
+          <a href="tel:+919565733806" class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1z"/></svg>
+            Call 95657 33806
+          </a>
+        </div>
+        <div class="hero-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          No lock-in contracts · Reports every month · Reply within a day
+        </div>
+      </div>
+
+      <div class="chart-card bracket">
+        <div class="chart-card-head">
+          <div>
+            <div class="label">Organic + Paid Traffic</div>
+            <div class="value">128,430 <span class="up">▲ 214%</span></div>
+          </div>
+          <span class="eyebrow"><span class="dot"></span> Live</span>
+        </div>
+        <svg class="chart-svg" viewBox="0 0 400 150" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="fillGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4F7CFF" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#4F7CFF" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path class="chart-fill" fill="url(#fillGrad)" d="M0,130 C40,128 60,110 90,105 C130,98 150,80 190,78 C230,76 250,55 290,45 C330,35 350,20 400,10 L400,150 L0,150 Z"/>
+          <path class="chart-path" d="M0,130 C40,128 60,110 90,105 C130,98 150,80 190,78 C230,76 250,55 290,45 C330,35 350,20 400,10"/>
+          <circle class="chart-dot" cx="400" cy="10" r="5" fill="#34D399"/>
+        </svg>
+        <div class="chart-foot">
+          <span>JAN</span><span>MAR</span><span>MAY</span><span>JUL</span><span>SEP</span><span>NOW</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">180+</div><div class="cap">Websites launched</div></div>
+      <div class="hero-stat"><div class="num">4.6x</div><div class="cap">Avg. ROAS on ad spend</div></div>
+      <div class="hero-stat"><div class="num">92%</div><div class="cap">Keywords ranked page 1</div></div>
+      <div class="hero-stat"><div class="num">₹3.2Cr+</div><div class="cap">Ad spend managed</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What we do</span>
+      <h2>Four services. One growth engine.</h2>
+      <p class="muted">Each service works on its own — together they compound. Your site converts what your ads and search rankings bring in.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card bracket">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg>
+        </div>
+        <h3>Website Design &amp; Development</h3>
+        <p>Fast, mobile-first websites built to load quickly and convert visitors — from landing pages to full e-commerce stores.</p>
+        <div class="service-tags"><span>UI/UX Design</span><span>E-commerce</span><span>Landing Pages</span><span>Speed &amp; Hosting</span></div>
+      </div>
+
+      <div class="service-card bracket">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </div>
+        <h3>Search Engine Optimization</h3>
+        <p>On-page fixes, technical audits, content and backlinks that move you up Google search results — and keep you there.</p>
+        <div class="service-tags"><span>Keyword Research</span><span>Technical SEO</span><span>Content</span><span>Local SEO</span></div>
+      </div>
+
+      <div class="service-card bracket">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Google Ads (PPC)</h3>
+        <p>Search, Shopping and Display campaigns built around intent, tracked to the rupee, and optimized weekly for lower cost-per-lead.</p>
+        <div class="service-tags"><span>Search Ads</span><span>Shopping Ads</span><span>Conversion Tracking</span><span>Retargeting</span></div>
+      </div>
+
+      <div class="service-card bracket">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.2"/><circle cx="16.4" cy="7.6" r="0.6" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <h3>Meta Ads (Facebook &amp; Instagram)</h3>
+        <p>Scroll-stopping creatives and precise audience targeting that build awareness and drive direct sales on Facebook and Instagram.</p>
+        <div class="service-tags"><span>Creative Design</span><span>Audience Targeting</span><span>Reels Ads</span><span>Lead Forms</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2>From first call to first sale.</h2>
+      <p class="muted">A straightforward four-step process — no jargon, no surprise invoices.</p>
+    </div>
+    <div class="process-row">
+      <div class="process-step">
+        <div class="idx">01</div>
+        <h4>Discover</h4>
+        <p>We audit your current site, rankings and ad accounts, and map out where the growth is being left on the table.</p>
+      </div>
+      <div class="process-step">
+        <div class="idx">02</div>
+        <h4>Build</h4>
+        <p>We design and build your website or campaign structure, matched to how your customers actually search and buy.</p>
+      </div>
+      <div class="process-step">
+        <div class="idx">03</div>
+        <h4>Launch</h4>
+        <p>Site goes live, ads go live, tracking is verified — every rupee spent and every visitor is measured from day one.</p>
+      </div>
+      <div class="process-step">
+        <div class="idx">04</div>
+        <h4>Optimize</h4>
+        <p>Weekly tuning of keywords, creatives and bids, with a plain-English report so you always know what's working.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section class="results" id="results">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:40px;">
+      <span class="eyebrow">Track record</span>
+      <h2>Numbers our clients check every month.</h2>
+    </div>
+    <div class="results-grid">
+      <div><div class="num">180+</div><div class="cap">Websites shipped</div></div>
+      <div><div class="num">2.4M+</div><div class="cap">Monthly ad impressions managed</div></div>
+      <div><div class="num">92%</div><div class="cap">Client keywords on page 1</div></div>
+      <div><div class="num">4.8/5</div><div class="cap">Average client rating</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Packages</span>
+      <h2>Simple pricing, no hidden setup fees.</h2>
+      <p class="muted">Every plan includes a dedicated manager and a monthly report you can actually read. Message us on WhatsApp to customize any plan.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <div class="price-card bracket">
+        <h3>Starter</h3>
+        <div class="price">₹14,999<span>/month</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>5-page responsive website</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>On-page SEO setup</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Google Business optimization</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Monthly report call</li>
+        </ul>
+        <a href="https://wa.me/919565733806?text=Hi%2C%20I%27m%20interested%20in%20the%20Starter%20plan" class="btn btn-ghost btn-block" target="_blank" rel="noopener">Choose Starter</a>
+      </div>
+
+      <div class="price-card featured bracket">
+        <h3>Growth</h3>
+        <div class="price">₹34,999<span>/month</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Everything in Starter</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Google Ads management (up to ₹1L spend)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Meta Ads management + creatives</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Monthly SEO content</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Weekly optimization</li>
+        </ul>
+        <a href="https://wa.me/919565733806?text=Hi%2C%20I%27m%20interested%20in%20the%20Growth%20plan" class="btn btn-primary btn-block" target="_blank" rel="noopener">Choose Growth</a>
+      </div>
+
+      <div class="price-card bracket">
+        <h3>Scale</h3>
+        <div class="price">Custom</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Everything in Growth</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Multi-location / multi-brand</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Unlimited ad spend tier</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Dedicated strategist</li>
+        </ul>
+        <a href="https://wa.me/919565733806?text=Hi%2C%20I%27d%20like%20a%20custom%20Scale%20plan%20quote" class="btn btn-ghost btn-block" target="_blank" rel="noopener">Talk to us</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Client words</span>
+      <h2>What running real budgets looks like.</h2>
+    </div>
+    <div class="testi-grid">
+
+      <div class="testi-card bracket">
+        <div class="stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+        </div>
+        <p class="quote">"Our clinic's booking calls doubled within two months of the Google Ads campaign going live. Reporting is clear and honest."</p>
+        <div class="who">
+          <div class="avatar">RK</div>
+          <div><div class="who-name">Dr. R. Kapoor</div><div class="who-role">Dental Clinic Owner</div></div>
+        </div>
+      </div>
+
+      <div class="testi-card bracket">
+        <div class="stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+        </div>
+        <p class="quote">"They rebuilt our store and ran our Meta Ads together — page load dropped, ROAS went up. First agency that actually explains the numbers."</p>
+        <div class="who">
+          <div class="avatar">SP</div>
+          <div><div class="who-name">Sonia Patil</div><div class="who-role">Founder, D2C Fashion Brand</div></div>
+        </div>
+      </div>
+
+      <div class="testi-card bracket">
+        <div class="stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+        </div>
+        <p class="quote">"Ranked our office site on page 1 for our main city keywords in about four months. Still there, still growing."</p>
+        <div class="who">
+          <div class="avatar">AV</div>
+          <div><div class="who-name">Amit Verma</div><div class="who-role">Real Estate Broker</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA BANNER ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-banner">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Reply within a day</span>
+        <h2 style="margin-top:14px;">Ready to see your traffic go up and to the right?</h2>
+      </div>
+      <div class="cta-actions">
+        <a href="https://wa.me/919565733806?text=Hi%20Northline%2C%20I%27d%20like%20a%20free%20growth%20audit" class="btn btn-primary" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.6-1.4 1.2-2 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5c-.1.2-.3.3-.1.6.2.4.9 1.5 1.9 2.4 1.3 1.1 2.3 1.5 2.7 1.7.3.1.5.1.6-.1l.6-.7c.2-.3.4-.2.7-.1l1.8.9c.2.1.4.2.5.3.1.2.1.9-.1 1.5z"/></svg>
+          Message us on WhatsApp
+        </a>
+        <a href="tel:+919565733806" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1z"/></svg>
+          Call 95657 33806
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-about">
+        <a href="#top" class="logo">
+          <span class="logo-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg>
+          </span>
+          Northline Digital
+        </a>
+        <p>Websites, SEO, Google Ads and Meta Ads for businesses that want traffic that actually converts.</p>
+        <div class="social-row" style="margin-top:18px;">
+          <a href="https://wa.me/919565733806" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M7 7v.01M12 17v-4a2 2 0 1 1 4 0v4"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Website Design</a></li>
+          <li><a href="#services">SEO</a></li>
+          <li><a href="#services">Google Ads</a></li>
+          <li><a href="#services">Meta Ads</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+919565733806">Call 95657 33806</a></li>
+          <li><a href="https://wa.me/919565733806" target="_blank" rel="noopener">WhatsApp 95657 33806</a></li>
+          <li><a href="mailto:hello@northlinedigital.com">hello@northlinedigital.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Northline Digital. All rights reserved.</span>
+      <span>Made for businesses ready to grow.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= FLOATING CALL / WHATSAPP WIDGET ================= -->
+<div class="contact-widget">
+  <div class="cw-panel" id="cwPanel">
+    <span class="cw-label" id="cwLabelLeft">Call</span>
+    <button class="cw-switch" id="cwSwitch" role="switch" aria-checked="false" aria-label="Toggle between Call and WhatsApp">
+      <span class="knob">
+        <svg viewBox="0 0 24 24" fill="currentColor" id="knobIcon"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1z"/></svg>
+      </span>
+    </button>
+    <span class="cw-label" id="cwLabelRight">WhatsApp</span>
+  </div>
+  <button class="cw-fab" id="cwFab" aria-label="Contact us">
+    <svg id="fabIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1z"/></svg>
+  </button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var PHONE = "919565733806"; // WhatsApp / call number (India country code + number)
+
+  /* ---- mobile nav ---- */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ---- call / whatsapp toggle widget ---- */
+  var fab = document.getElementById('cwFab');
+  var fabIcon = document.getElementById('fabIcon');
+  var panel = document.getElementById('cwPanel');
+  var sw = document.getElementById('cwSwitch');
+  var labelLeft = document.getElementById('cwLabelLeft');
+  var labelRight = document.getElementById('cwLabelRight');
+
+  var CALL_ICON = '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1z"/>';
+  var WA_ICON = '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.6-1.4 1.2-2 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5c-.1.2-.3.3-.1.6.2.4.9 1.5 1.9 2.4 1.3 1.1 2.3 1.5 2.7 1.7.3.1.5.1.6-.1l.6-.7c.2-.3.4-.2.7-.1l1.8.9c.2.1.4.2.5.3.1.2.1.9-.1 1.5z"/>';
+
+  var mode = 'call'; // 'call' | 'whatsapp'
+  var panelOpen = false;
+
+  function renderMode(){
+    var isWA = mode === 'whatsapp';
+    sw.classList.toggle('is-whatsapp', isWA);
+    sw.setAttribute('aria-checked', isWA);
+    fab.classList.toggle('mode-whatsapp', isWA);
+    document.getElementById('knobIcon').innerHTML = isWA ? WA_ICON : CALL_ICON;
+    fabIcon.innerHTML = isWA ? WA_ICON : CALL_ICON;
+    labelLeft.style.color = isWA ? '' : 'var(--text)';
+    labelRight.style.color = isWA ? 'var(--text)' : '';
+    fab.setAttribute('aria-label', isWA ? 'Message us on WhatsApp' : 'Call us');
+  }
+
+  function openPanel(){
+    panelOpen = true;
+    panel.classList.add('open');
+  }
+  function closePanelSoon(){
+    clearTimeout(window.__cwTimer);
+    window.__cwTimer = setTimeout(function(){
+      panel.classList.remove('open');
+      panelOpen = false;
+    }, 2600);
+  }
+
+  sw.addEventListener('click', function(e){
+    e.stopPropagation();
+    mode = mode === 'call' ? 'whatsapp' : 'call';
+    renderMode();
+    openPanel();
+    closePanelSoon();
+  });
+
+  fab.addEventListener('click', function(){
+    if(!panelOpen){
+      openPanel();
+      closePanelSoon();
+      return;
+    }
+    if(mode === 'call'){
+      window.location.href = 'tel:+' + PHONE;
+    } else {
+      window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent('Hi Northline, I\'d like to know more about your services'), '_blank', 'noopener');
+    }
+  });
+
+  renderMode();
+
+  /* keep panel visible briefly on first load so users notice the toggle */
+  setTimeout(function(){ openPanel(); closePanelSoon(); }, 900);
+})();
+</script>
+
+</body>
+</html>
